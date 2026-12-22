@@ -146,9 +146,10 @@ class Corridor(Node):
                 b(side * 2.995, 1.91, z, .06, 3.47, .98,
                   7 if i % 2 else 6)
                 b(side * 2.94, .63, z, .07, .08, 1.0, 5)
-                if i % 4 == 0:
-                    b(side * 2.88, 1.95, z, .25, 3.6, .18, 5)
-                    b(side * 2.74, 1.95, z, .035, 3.3, .10, 6)
+                if not (abs(z - 4.5) < 0.5 or abs(z - 14.5) < 0.5):
+                    if i % 4 == 0:
+                        b(side * 2.88, 1.95, z, .25, 3.6, .18, 5)
+                        b(side * 2.74, 1.95, z, .035, 3.3, .10, 6)
             b(0, 4.01, z, 5.9, .045, .98, 6 if i % 2 else 5)
             if i % 3 == 0:
                 b(0, 3.91, z, 1.16, .17, 1.85, 1)
@@ -286,7 +287,7 @@ class Game:
         forward = (pyxel.btn(pyxel.KEY_W) or pyxel.btn(pyxel.KEY_UP)) - (pyxel.btn(pyxel.KEY_S) or pyxel.btn(pyxel.KEY_DOWN))
         strafe = pyxel.btn(pyxel.KEY_D) - pyxel.btn(pyxel.KEY_A)
         norm = max(1, math.hypot(forward, strafe))
-        speed = .145 if pyxel.btn(pyxel.KEY_SHIFT) else .09
+        speed = .18 if pyxel.btn(pyxel.KEY_SHIFT) else .09
         angle = math.radians(self.yaw)
         dx = (math.sin(angle) * forward - math.cos(angle) * strafe) / norm
         dz = (math.cos(angle) * forward + math.sin(angle) * strafe) / norm
@@ -309,7 +310,7 @@ class Game:
             self.flash -= 1
 
     def draw(self):
-        bob = math.sin(self.walk * 1.7) * .025 if self.mode == "play" else 0
+        bob = math.sin(self.walk * 0.6) * .045 if self.mode == "play" else 0
         eye = Vec3(self.x, 1.62 + bob, self.z)
         yaw = math.radians(self.yaw)
         pitch = math.radians(self.pitch)
